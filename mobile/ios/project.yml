@@ -1,0 +1,55 @@
+name: PolyFlow
+options:
+  deploymentTarget:
+    iOS: '17.0'
+targets:
+  PolyFlow:
+    type: application
+    platform: iOS
+    sources:
+      - Sources
+      - Assets.xcassets
+      - path: ../../.runtime/mobile-web
+        type: folder
+        buildPhase: resources
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: PolyFlow
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        NSCameraUsageDescription: 扫描自己电脑上的 PolyFlow 配对二维码。
+        NSLocalNetworkUsageDescription: 与扫码选定的电脑同步日程、待办和邮件副本。经你确认后可代填学校账号。
+        NSAppTransportSecurity:
+          NSExceptionDomains:
+            "10.0.0.0/8":
+              NSExceptionAllowsInsecureHTTPLoads: true
+            "172.16.0.0/12":
+              NSExceptionAllowsInsecureHTTPLoads: true
+            "192.168.0.0/16":
+              NSExceptionAllowsInsecureHTTPLoads: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.polyflow.student
+        MARKETING_VERSION: '1.4.0'
+        CURRENT_PROJECT_VERSION: '5'
+        SWIFT_VERSION: '5.0'
+        TARGETED_DEVICE_FAMILY: '1'
+        CODE_SIGN_STYLE: Automatic
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SUPPORTS_MACCATALYST: NO
+        ENABLE_USER_SCRIPT_SANDBOXING: YES
+schemes:
+  PolyFlow:
+    build:
+      targets:
+        PolyFlow: all
+    archive:
+      config: Release

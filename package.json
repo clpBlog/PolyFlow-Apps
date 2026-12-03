@@ -1,0 +1,12 @@
+{
+  "name": "polyflow-student-apps",
+  "version": "1.4.0",
+  "desktopVersion": "1.4.0",
+  "type": "module",
+  "private": true,
+  "description": "PolyFlow student apps for macOS, Windows, Android and iOS.",
+  "scripts": {
+    "test": "node --test tests/test_*.mjs && python3 -m unittest discover -s tests -p 'test_*.py'"
+  },
+  "engines": { "node": ">=22" }
+}

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN" data-deployment="local">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#F5F7FB" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0B0F17" media="(prefers-color-scheme: dark)" />
+    <meta name="description" content="在 PolyFlow 管理个人待办、Canvas 作业和 Outlook 重点邮件。" />
+    <title>PolyFlow 个人工作台</title>
+    <link rel="manifest" href="./manifest.webmanifest" crossorigin="use-credentials" />
+    <link rel="icon" href="./assets/app-icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./assets/icon-192.png" />
+    <link rel="stylesheet" href="./styles/app.css" />
+    <link rel="stylesheet" href="./styles/dashboard.css" />
+    <link rel="stylesheet" href="./styles/courses.css" />
+    <link rel="stylesheet" href="./styles/account.css" />
+    <link rel="stylesheet" href="./styles/mail-reader.css" />
+    <link rel="stylesheet" href="./styles/grades.css" />
+    <link rel="stylesheet" href="./styles/copilot.css" />
+    <link rel="stylesheet" href="./styles/polish.css" />
+    <script type="importmap">
+      { "imports": { "vue": "./vendor/vue.esm-browser.prod.js", "three": "./vendor/three.module.min.js" } }
+    </script>
+    <link rel="modulepreload" href="./vendor/vue.esm-browser.prod.js" />
+  </head>
+  <body>
+    <div id="app"></div>
+    <noscript>PolyFlow 需要启用 JavaScript。</noscript>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

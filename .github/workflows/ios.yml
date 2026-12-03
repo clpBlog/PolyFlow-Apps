@@ -1,0 +1,44 @@
+name: iPhone simulator build
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'mobile/ios/**'
+      - '.github/workflows/ios.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  simulator:
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Prepare XcodeGen
+        run: |
+          command -v xcodegen || brew install xcodegen
+          xcodegen --version
+          xcodebuild -version
+          node --version
+      - name: Check app policy and desktop pairing compatibility
+        run: bash mobile/ios/check.sh
+      - name: Build unsigned simulator app
+        run: bash mobile/ios/build.sh
+      - name: Check packaged resources and archive simulator build
+        run: |
+          app=.runtime/ios/Build/Products/Debug-iphonesimulator/PolyFlow.app
+          test -f "$app/mobile-web/index.html"
+          test -f "$app/mobile-web/mobile/start.js"
+          test -f "$app/Assets.car"
+          plutil -lint "$app/Info.plist"
+          ditto -c -k --keepParent "$app" "$RUNNER_TEMP/PolyFlow-Simulator.zip"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: PolyFlow-iOS-Simulator
+          path: ${{ runner.temp }}/PolyFlow-Simulator.zip
+          if-no-files-found: error
+          retention-days: 7

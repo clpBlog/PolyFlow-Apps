@@ -1,0 +1,30 @@
+PolyFlow 学生版 · 在 iPhone 上安装
+
+这份压缩包是供 Mac 打开的 Xcode 工程，已包含界面和离线阅读所需的资源。
+无需写代码、运行命令、部署服务器或安装 XcodeGen。iPhone 需要 iOS 17 或更新版本。
+
+只装到自己的 iPhone
+
+1. 在 Mac 的 App Store 安装完整版 Xcode。首次打开时同意许可，安装 iOS 开发组件。进入 Xcode → Settings → Accounts，登录自己的 Apple 账号。
+2. 完整解压工程包，双击里面的 PolyFlow.xcodeproj。请保留旁边的所有文件夹。
+3. 点左侧蓝色 PolyFlow 图标，在 TARGETS 中选 PolyFlow，打开 Signing & Capabilities。勾选 Automatically manage signing，Team 选自己的 Personal Team 或付费开发团队。
+4. 如果提示 Bundle Identifier 已被占用，换成你独有的标识，例如 com.yourname.polyflow，替换 yourname。以后更新时保持相同的标识和 Team。
+5. 用数据线连接已解锁的 iPhone，按提示信任电脑。把 Xcode 顶部的运行设备改为自己的 iPhone，点 ▶ Run。若手机提示启用开发者模式，进入「设置 → 隐私与安全性 → 开发者模式」，按提示重启、确认后再运行。
+6. 扫码时允许相机和本地网络访问。个人免费签名有效期 7 天，到期后用同一工程重新运行。请保留手机里的原应用，避免卸载导致本机资料丢失。
+
+给同学测试
+
+1. 用 Apple Developer Program 团队登录 Xcode，为 PolyFlow 设置专用的 Bundle Identifier。在 App Store Connect 创建对应的 App 记录。
+2. 选择 iOS 真机目标或 Any iOS Device，点 Product → Archive。完成后在 Organizer 中选 Distribute App → App Store Connect → Upload。按提示完成签名和验证。
+3. 在 App Store Connect → TestFlight 填写测试信息和加密合规信息。应用有局域网加密配对功能，按实际实现回答。添加外部测试组，提交首个构建审核。
+4. 获批后向同学分享 TestFlight 邀请，可把公开邀请链接放到 GitHub。每个构建最多测试 90 天，之后需上传新构建。长期公开分发可申请 App Store 上架。
+
+如果必须导出 IPA 文件，可在 Xcode 的 Organizer 里选择向已注册设备分发（Ad Hoc / Release Testing）。需要付费开发团队和覆盖目标设备的签名配置，不能靠公开下载链接让任意 iPhone 安装。
+
+账号、学校密码、个人密钥、签名证书和描述文件都不应提交到 GitHub。安装前请确认工程来源可信。
+
+Apple 官方指南
+https://developer.apple.com/documentation/xcode/running-your-app-on-simulated-or-physical-devices
+https://developer.apple.com/help/account/basics/about-your-developer-account/
+https://developer.apple.com/documentation/xcode/distributing-your-app-for-beta-testing-and-releases
+https://developer.apple.com/help/app-store-connect/test-a-beta-version/testflight-overview/

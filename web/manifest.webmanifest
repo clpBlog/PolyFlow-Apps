@@ -1,0 +1,14 @@
+{
+  "name": "PolyFlow 个人工作台",
+  "short_name": "PolyFlow",
+  "description": "个人待办、Canvas 作业和 Outlook 重点邮件。",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F5F7FB",
+  "theme_color": "#F5F7FB",
+  "lang": "zh-CN",
+  "icons": [
+    { "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

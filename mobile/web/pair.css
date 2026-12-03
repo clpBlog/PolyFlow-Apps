@@ -1,0 +1,78 @@
+.phone-welcome { position:fixed; inset:0; margin:auto; width:min(92vw,420px); max-height:84dvh; overflow:auto; border:1px solid #d8dee8; border-radius:20px; padding:22px; background:#fff; color:#172038; font:16px/1.6 system-ui; overflow-wrap:anywhere }
+.phone-welcome::backdrop { background:rgba(14,22,39,.48) }
+.phone-welcome header { display:flex; align-items:center; gap:12px; font-size:19px }
+.phone-welcome header img { width:34px; border-radius:9px }
+.phone-welcome h2 { margin:16px 0 4px; font-size:23px }
+.phone-welcome p { margin:5px 0 16px; font-size:15px }
+.phone-welcome small { display:block; margin-top:8px; color:#50617e; font-size:13px }
+.phone-welcome button { text-align:center; padding:8px; display:block; width:100%; min-height:45px; border:1px solid #d8dee8; background:#f9fbfd; color:#263753; font:600 15px system-ui; border-radius:11px; margin:10px 0 0 }
+.phone-welcome button:disabled { opacity:.54 }
+.phone-welcome .close { margin:0 0 0 auto; width:44px; background:none; border:none; font-size:25px }
+.phone-welcome .accent { color:white; border-color:#981c36; background:#981c36 }
+.phone-welcome .stop { color:#981c36 }
+.phone-welcome .enter { background:none; border:0 }
+.phone-welcome [hidden] { display:none }
+.phone-welcome label { display:flex; align-items:center; gap:8px; font-size:15px; font-weight:600 }
+.phone-welcome input { width:19px; height:19px; accent-color:#981c36 }
+.pair-status:not(:empty) { margin-top:14px; padding:12px; background:#f2f5fa; border-radius:10px; text-align:center; white-space:pre-line; font-weight:600; font-variant-numeric:tabular-nums }
+
+/* Keep reader actions, page controls and all six tabs within thumb reach. */
+[data-phone] .mat-reader-sheet { max-width:100vw; }
+[data-phone] .mat-reader-title { width:100%; }
+[data-phone] .mat-reader-title h2 { font-size:16px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+[data-phone] .mat-reader-head { position:relative; gap:7px; padding:12px 14px 8px; }
+[data-phone] .mat-reader-actions { justify-content:flex-start; gap:6px; }
+[data-phone] .mat-btn-sm { min-height:38px; padding-inline:8px; }
+[data-phone] .mat-close,[data-phone] .mat-refresh-btn { width:38px; height:38px; }
+[data-phone] .mat-close { margin-left:auto; }
+[data-phone] .mat-tabs { gap:1px; }
+[data-phone] .mat-tabs button { flex:1 0 auto; white-space:nowrap; justify-content:center; min-height:39px; padding:4px 7px; font-size:14px; }
+[data-phone] .mat-tabs svg { display:none; }
+[data-phone] .mat-reader-bar { padding:6px 10px; gap:6px; }
+[data-phone] .mat-search { min-height:38px; min-width:0; }
+[data-phone] .mat-pdf-controls { gap:3px; padding-inline:4px; flex-wrap:wrap; }
+[data-phone] .mat-pdf-controls .icon-btn { width:36px; height:40px; }
+[data-phone] .mat-pdf-fit { min-width:62px; height:38px; }
+[data-phone] .mat-pdf-page { font-size:16px; width:40px; height:38px; }
+[data-phone] .mat-pdf-next { margin-right:3px; }
+[data-phone] .mat-reader-body { padding-bottom:env(safe-area-inset-bottom); }
+[data-phone] .mat-reader-sheet .mat-note-area { font-size:16px; }
+.mat-phone-warning { margin:0; background:var(--surface-2); color:var(--ink-2); font-size:12px; padding:6px 14px; }
+.mat-phone-chat { padding:16px; display:grid; gap:13px; color:var(--ink); }
+.mat-phone-chat h3 { margin:0; font-size:17px; }
+.mat-phone-chat p { margin:0; color:var(--ink-2); font-size:14px; line-height:1.6; }
+.mat-phone-chat textarea { width:100%; background:var(--surface); border:1px solid var(--line-strong); border-radius:10px; font:16px/1.5 system-ui; color:inherit; padding:12px; resize:vertical; }
+.mat-phone-chat .mat-ai-card { white-space:pre-wrap; overflow-wrap:anywhere; }
+@media(max-width:720px) {
+  [data-phone] .mat-reader-head { padding-top:max(10px,env(safe-area-inset-top)); }
+  [data-phone] .mat-reader-title { padding-right:40px; }
+  [data-phone] .mat-close { position:absolute; right:10px; top:max(8px,env(safe-area-inset-top)); }
+}
+@media(max-height:510px) {
+  [data-phone] .mat-reader-badges { display:none; }
+  [data-phone] .mat-reader-head { flex-direction:row; align-items:center; }
+  [data-phone] .mat-reader-actions { width:auto; padding-right:40px; }
+  [data-phone] .mat-reader-title { padding-right:0; }
+}
+
+[data-phone] .copilot-trigger span { display:inline; }
+[data-phone] .copilot-trigger { width:auto; padding:0 9px; gap:3px; }
+@media(max-width:420px) {
+  [data-phone] .top .brand.only-mobile strong { display:none; }
+}
+
+.phone-welcome fieldset { min-width:0; margin:0; padding:8px 12px 14px; border:1px solid #d8dee8; border-radius:12px; }
+.phone-welcome legend { color:#50617e; padding:0 4px; font-size:14px; font-weight:600; }
+.phone-welcome fieldset label { min-height:40px; line-height:1.4; cursor:pointer; }
+.phone-welcome fieldset input { flex-shrink:0; margin:0; }
+.phone-welcome fieldset small { margin:0 0 0 27px; line-height:1.5; }
+.phone-welcome fieldset small + label { margin-top:6px; }
+.phone-welcome fieldset + fieldset { margin-top:10px; }
+.phone-welcome fieldset .pair-default { margin:0; }
+.phone-welcome .study-status { margin-top:12px; font-size:14px; color:#374a66; }
+.phone-welcome.study-conflict pre { max-height:20dvh; overflow:auto; white-space:pre-wrap; font:14px/1.55 system-ui; background:#f2f5fa; padding:10px; border-radius:10px; margin:4px 0; }
+.phone-welcome.study-conflict button + strong { display:block; margin-top:14px; }
+.phone-welcome .transfer-status p { border-left:3px solid #981c36; margin:10px 0; padding-left:10px; font-size:14px; }
+.phone-welcome .transfer-status p:empty { display:none; }
+
+.mat-phone-code { font-size:12px; line-height:1.5; color:var(--ink-2); overflow-wrap:anywhere; }
