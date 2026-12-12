@@ -54,8 +54,10 @@ struct WorkspaceView: UIViewControllerRepresentable {
 
     func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction,
                  decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
-        let local = Policy.asset(action.request.url) == "index.html" && action.targetFrame?.isMainFrame == true
-        decisionHandler(local ? .allow : .cancel)
+        let asset = Policy.asset(action.request.url)
+        let local = asset == "index.html" && action.targetFrame?.isMainFrame == true
+        let game = asset == "campus-game/index.html" && action.targetFrame?.isMainFrame == false
+        decisionHandler(local || game ? .allow : .cancel)
     }
 
     func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) {
@@ -270,6 +272,7 @@ struct WorkspaceView: UIViewControllerRepresentable {
         }
         let ext = (name as NSString).pathExtension
         let mime = ["html": "text/html", "css": "text/css", "js": "text/javascript", "mjs": "text/javascript",
+                    "woff2": "font/woff2", "glb": "model/gltf-binary",
                     "json": "application/json", "webmanifest": "application/manifest+json", "svg": "image/svg+xml",
                     "bcmap": "application/octet-stream", "wasm": "application/wasm", "pfb": "application/octet-stream"][ext]
             ?? UTType(filenameExtension: ext)?.preferredMIMEType ?? "application/octet-stream"

@@ -11,9 +11,12 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from desktop.build import PDFJS, PDFJS_URL, PDFJS_SHA256, cached_download, install_pdfjs, sources
 
-def bundle(cache=ROOT / ".runtime/electron", offline=False):
+def bundle(cache=ROOT / ".runtime/electron", offline=False, *, dest=None):
     pdfjs = cached_download(cache, PDFJS, PDFJS_URL, PDFJS_SHA256, offline)
-    dest = ROOT / ".runtime/mobile-web"
+    if dest is None:
+        dest = ROOT / ".runtime/mobile-web"
+    elif dest.exists():
+        raise FileExistsError(dest)
     if dest.exists():
         shutil.rmtree(dest)
     (dest / "mobile").mkdir(parents=True)
@@ -36,7 +39,7 @@ def bundle(cache=ROOT / ".runtime/electron", offline=False):
     html = html.replace('./src/main.js','./mobile/start.js').replace('</head>','<link rel="stylesheet" href="./mobile/pair.css" /></head>')
     imports = re.search(r'<script type="importmap">(.*?)</script>', html, re.S)[1]
     digest = base64.b64encode(hashlib.sha256(imports.encode()).digest()).decode()
-    csp = f"default-src 'none'; script-src 'self' 'unsafe-eval' 'sha256-{digest}'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'"
+    csp = f"default-src 'none'; script-src 'self' 'unsafe-eval' 'sha256-{digest}'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; frame-src polyflow://workspace/campus-game/index.html https://polyflow.invalid/campus-game/index.html; base-uri 'none'; form-action 'none'"
     index.write_text(html.replace("<head>", f'<head>\n    <meta http-equiv="Content-Security-Policy" content="{csp}">'))
     print(dest)
 

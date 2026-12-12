@@ -8,11 +8,12 @@ android {
     buildToolsVersion '35.0.0'
 
     defaultConfig {
-        applicationId 'org.polyflow.student'
+        // A separate ID lets the new test certificate coexist with the 1.4 preview.
+        applicationId 'org.polyflow.student.preview'
         minSdk 26
         targetSdk 35
-        versionCode 10400
-        versionName '1.4.0'
+        versionCode 10500
+        versionName '1.5.0'
     }
 
     sourceSets.main.assets.srcDir '../../.runtime/mobile-web'

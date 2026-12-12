@@ -2,7 +2,7 @@
 
 电脑和手机各自运行。无需部署服务器或安装 MySQL。这个仓库只维护安装版。私服版单独维护。PolyFlow 不是学校官方应用。
 
-**[新手教程与常见问题](docs/start-here.md)** · [选安装包](#下载学生版-140-预发布) · [学生版和私服版怎么选](#学生版和私服版怎么选)
+**[新手教程与常见问题](docs/start-here.md)** · [选安装包](#下载学生版-150-预发布) · [学生版和私服版怎么选](#学生版和私服版怎么选)
 
 > [!WARNING]
 > **卸载学生版、清除应用数据或换机前，请先备份。** 学生版没有云端备份。手机删除应用或清除数据后，只存在这台设备上的笔记、日程、待办和作答可能永久丢失。重新登录学校账号无法找回这些个人记录。电脑卸载后可能仍留有数据，不能依赖它来恢复。**局域网同步不能代替备份。**
@@ -11,21 +11,31 @@
 
 **懂代码、愿意维护服务器的同学，建议优先用[私服版 PolyFlow](https://github.com/clpBlog/polyflow)。** 手机和电脑可以访问同一份工作台。请定期备份服务器数据，并确认备份可以恢复。
 
-## 下载学生版 1.4.0 预发布
+## 下载学生版 1.5.0 预发布
 
 学校登录目前适配香港理工大学。Windows、Mac 和 Android 可以直接下载安装包，无需写代码。iPhone 需要 Mac 和 Xcode。
 
 | 设备 | 下载 | 安装提示 |
 | --- | --- | --- |
-| Windows 64 位 | [安装程序](https://github.com/clpBlog/PolyFlow-Apps/releases/download/v1.4.0/PolyFlow-1.4.0-Windows-x64-Setup.exe) | 双击 Setup。当前未签名。 |
-| Mac · M 系列芯片 | [Apple Silicon 安装镜像](https://github.com/clpBlog/PolyFlow-Apps/releases/download/v1.4.0/PolyFlow-1.4.0-macOS-Apple-Silicon.dmg) | 打开镜像，将 PolyFlow 拖入「应用程序」。 |
-| Mac · Intel 处理器 | [Intel 安装镜像](https://github.com/clpBlog/PolyFlow-Apps/releases/download/v1.4.0/PolyFlow-1.4.0-macOS-Intel.dmg) | 在「关于本机」核对处理器。两款 Mac 包均未公证。 |
-| Android | [APK 测试包](https://github.com/clpBlog/PolyFlow-Apps/releases/download/v1.4.0/PolyFlow-1.4.0-Android-test.apk) | 使用测试签名。升级前请保留备份。 |
-| iPhone · iOS 17 起 | [Xcode 工程](https://github.com/clpBlog/PolyFlow-Apps/releases/download/v1.4.0/PolyFlow-1.4.0-iPhone-Xcode.zip) | 尚未在真机验证。需自己签名，[查看安装说明](mobile/ios/INSTALL.zh-CN.txt)。 |
+| Windows 64 位 | [安装程序](https://github.com/clpBlog/PolyFlow-Apps/releases/download/v1.5.0/PolyFlow-1.5.0-Windows-x64-Setup.exe) | 双击 Setup。当前未签名。 |
+| Mac · M 系列芯片 | [Apple Silicon 安装镜像](https://github.com/clpBlog/PolyFlow-Apps/releases/download/v1.5.0/PolyFlow-1.5.0-macOS-Apple-Silicon.dmg) | 打开镜像，将 PolyFlow 拖入「应用程序」。 |
+| Mac · Intel 处理器 | [Intel 安装镜像](https://github.com/clpBlog/PolyFlow-Apps/releases/download/v1.5.0/PolyFlow-1.5.0-macOS-Intel.dmg) | 在「关于本机」核对处理器。两款 Mac 包均未公证。 |
+| Android | [APK 测试包](https://github.com/clpBlog/PolyFlow-Apps/releases/download/v1.5.0/PolyFlow-1.5.0-Android-test.apk) | 与旧版并排安装，数据独立。请保留旧版。 |
+| iPhone · iOS 17 起 | [Xcode 工程](https://github.com/clpBlog/PolyFlow-Apps/releases/download/v1.5.0/PolyFlow-1.5.0-iPhone-Xcode.zip) | 尚未在真机验证。需自己签名，[查看安装说明](mobile/ios/INSTALL.zh-CN.txt)。 |
 
-[查看预发布说明](https://github.com/clpBlog/PolyFlow-Apps/releases/tag/v1.4.0) · [下载 SHA-256 校验清单](https://github.com/clpBlog/PolyFlow-Apps/releases/download/v1.4.0/SHA256SUMS.txt)
+[查看预发布说明](https://github.com/clpBlog/PolyFlow-Apps/releases/tag/v1.5.0) · [下载 SHA-256 校验清单](https://github.com/clpBlog/PolyFlow-Apps/releases/download/v1.5.0/SHA256SUMS.txt)
 
 安装后打开「连接与设置」，用自己的学校账号登录。想让手机和电脑同步，请看[第一次连接](#第一次连接)。AI 和电脑配对均为可选功能。系统拦截安装时，请勿关闭系统安全保护。
+
+**Android 请保留旧版。** 1.5.0 使用新的测试签名和独立应用 ID，安装后名为 **PolyFlow Preview**，可与 1.4.0 并存。旧版数据不会自动迁移。请先备份重要记录，确认新应用里的数据完整前不要卸载旧版或清除其数据。
+
+## 1.5.0 新功能
+
+- 从首页打开「红磡漫游」。校园资源随应用安装，支持离线漫步、飞行和无人机视角。需要支持 WebGL 2 的设备。
+- 在工作台助手的「学习记忆」里管理偏好、目标和复习笔记。记忆只保存在本机，不参与配对同步。逐条授权后，每次提问仍须勾选才会附给 DeepSeek。
+- 作业详情可推荐同一门课的相关资料。打开截止提醒后，首页还会为未来 48 小时内到期的作业提供阅读入口。
+
+[查看游戏操作和学习记忆示例](docs/start-here.md#离线逛校园)
 
 ## 学生版和私服版怎么选
 
@@ -103,7 +113,7 @@ AI 是可选功能。可以扫码接收电脑保存的个人密钥，也可以�
 
 手机工作台绑定首次连接的电脑和学校账号。断开连接不会删除设备上的日程、邮件副本和成绩。换机前先核对和备份个人记录。
 
-桌面版和手机版 1.4.0 均为测试版。Android 使用测试签名，正式签名不同的版本不能直接覆盖升级。macOS 本地签名未公证，Windows 安装包未签名。请勿将测试包当作正式发行版分发。iOS 工程支持 iOS 17+，扫码需支持 VisionKit 的设备。自动测试使用虚构数据。1.4.0 已通过 [iPhone 模拟器编译和资源检查](https://github.com/clpBlog/PolyFlow-Apps/actions/runs/47146681749)。iPhone 真机上的登录、扫码和同步尚未验证。
+桌面版和手机版 1.5.0 均为测试版。Android 使用测试签名，正式签名不同的版本不能直接覆盖升级。macOS 本地签名未公证，Windows 安装包未签名。请勿将测试包当作正式发行版分发。iOS 工程支持 iOS 17+，扫码需支持 VisionKit 的设备。自动测试使用虚构数据。iPhone 真机上的登录、扫码和同步尚未验证。
 
 ## 构建与测试
 
@@ -118,7 +128,7 @@ python3 -m unittest discover -s tests -p 'test_*.py'
 
 ```sh
 python3 desktop/build.py --dmg
-python3 desktop/windows-installer.py dist/PolyFlow-1.4.0-Windows-x64.zip
+python3 desktop/windows-installer.py dist/PolyFlow-1.5.0-Windows-x64.zip
 ```
 
 Android 需要 JDK 17、Gradle 8.9、Android SDK 35。下面生成调试用 APK。正式分发需使用自己的固定签名密钥，并将密钥保存在仓库之外。

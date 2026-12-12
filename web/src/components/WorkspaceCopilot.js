@@ -1,5 +1,7 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from "vue";
 import Icon from "./Icon.js";
+import StudyMemory, { memoryPath } from "./StudyMemory.js";
+import { memoryCommand, selectMemory } from "../studyMemory.js";
 import { state, privateServer, desktop, mobile as phone, go, open, openMail, requestAi } from "../store.js";
 import { api } from "../utils.js";
 import { addPersonalTask, personalTasks, taskBusy } from "../personalTasks.js";
@@ -45,7 +47,7 @@ export function answerLines(text) {
 }
 
 export default {
-  name: "WorkspaceCopilot", components: { Icon },
+  name: "WorkspaceCopilot", components: { Icon, StudyMemory },
   props: { visible: Boolean }, emits: ["close"],
   setup(props, { emit }) {
     const panel = ref(null), input = ref(null), thread = ref(null), confirmClear = ref(false);
@@ -64,6 +66,47 @@ export default {
     const { model } = conversation;
     const aiReady = computed(() => state.integration.loading || !!state.integration.deepseek.configured);
     const locked = computed(() => model.revision < 0 || !!model.busy || !!model.pending);
+    const memoryOpen = ref(false), initialMemory = ref(""), book = ref(null);
+    const memoryFailed = ref(false), useMemory = ref(false);
+    const command = computed(() => memoryCommand(model.draft));
+    const memoryCount = computed(() => !book.value || command.value ? 0 :
+      selectMemory(book.value, state.courses, { memory:book.value, scope:model.scope, question:model.draft }).length);
+    let generation = 0;
+    async function reloadMemory() {
+      const token = ++generation;
+      book.value = null;
+      memoryFailed.value = useMemory.value = false;
+      if (!props.visible || !desktop) return;
+      try {
+        const current = await api(memoryPath);
+        if (token === generation) book.value = current;
+      } catch { if (token === generation) memoryFailed.value = true; }
+    }
+    watch([() => props.visible, () => state.integration.canvas.connectionId, () => state.integration.canvas.configured], () => {
+      initialMemory.value = "";
+      memoryOpen.value = false;
+      reloadMemory();
+    }, { immediate:true });
+    watch([() => model.scope, () => model.draft], () => { useMemory.value = false; }, {flush:"sync"});
+    function editMemory(text = "") {
+      initialMemory.value = text;
+      useMemory.value = confirmClear.value = false;
+      memoryOpen.value = true;
+    }
+    function backToChat() {
+      memoryOpen.value = false;
+      initialMemory.value = "";
+      scrollBottom();
+    }
+    function submit() {
+      if (model.busy || model.pending) return;
+      if (desktop && command.value) {
+        editMemory(model.draft.trim().slice(command.value.length).trim());
+        model.draft = "";
+        return;
+      }
+      if (aiReady.value) return conversation.ask(model.draft, useMemory.value && memoryCount.value ? book.value : null);
+    }
     const messages = computed(() => {
       if (!model.pending) return model.messages;
       return [...model.messages, model.pending.user, ...(model.pending.reply ? [model.pending.reply] : [])];
@@ -112,7 +155,7 @@ export default {
     });
     function trapFocus(event) {
       if (!mobile.value || event.key !== "Tab") return;
-      const targets = [...panel.value.querySelectorAll('button:not(:disabled),a[href],select:not(:disabled),textarea:not(:disabled),summary')]
+      const targets = [...panel.value.querySelectorAll('button:not(:disabled),a[href],select:not(:disabled),input:not(:disabled),textarea:not(:disabled),summary')]
         .filter(el => el.getClientRects().length);
       const first = targets[0], last = targets.at(-1);
       if (!first) return;
@@ -128,8 +171,8 @@ export default {
       conversation.setScope(value);
     }
     function keySend(event) {
-      if (!event.isComposing && (event.metaKey || event.ctrlKey) && event.key === "Enter" && aiReady.value) {
-        event.preventDefault(); conversation.ask();
+      if (!event.isComposing && (event.metaKey || event.ctrlKey) && event.key === "Enter" && (aiReady.value || command.value)) {
+        event.preventDefault(); submit();
       }
     }
     function materialLink(source) {
@@ -160,6 +203,7 @@ export default {
     onMounted(() => media?.addEventListener("change", changeDisplay));
     onBeforeUnmount(() => { media?.removeEventListener("change", changeDisplay); conversation.stop(); });
     return {
+      memoryOpen, initialMemory, book, memoryFailed, useMemory, memoryCount, command, editMemory, reloadMemory, backToChat, submit,
       ...conversation, scopeOptions, sourceKinds, answerLines, safeKind: s => sourceKinds[s.kind] || ["来源", "file"],
       panel, input, thread, confirmClear, messages, suggestions, aiReady, locked, mobile, shortcut, taskBusy, scheduleBusy,
       currentPage: computed(() => routeLabels[state.route] || routeLabels.home),
@@ -178,6 +222,9 @@ export default {
             <span><i></i>{{ $t('当前页面') }} · {{ $t(currentPage) }}</span></div>
           <button type="button" class="copilot-icon-btn" :title="$t('关闭助手')" :aria-label="$t('关闭助手')" @click="close()"><Icon name="close" :size="19"/></button>
         </header>
+        <StudyMemory v-if="memoryOpen" :book="book" :failed="memoryFailed" :initial="initialMemory"
+          @changed="book = $event" @reload="reloadMemory" @back="backToChat" />
+        <template v-else>
         <div class="copilot-toolbar">
           <label><span>{{ $t('参考范围') }}</span><span class="copilot-scope-wrap"><Icon :name="activeIcon" :size="14"/>
             <select class="copilot-scope" :aria-label="$t('参考范围')" :value="model.scope" :disabled="locked"
@@ -186,6 +233,12 @@ export default {
             </select><Icon name="chevron" :size="12"/></span></label>
           <button type="button" class="copilot-quiet" :disabled="!!model.busy || !messages.length" :aria-expanded="confirmClear"
             @click="confirmClear = !confirmClear"><Icon name="trash" :size="14"/>{{ $t('清空对话') }}</button>
+        </div>
+        <div v-if="desktop" class="copilot-memory-bar">
+          <button type="button" class="copilot-quiet" @click="editMemory()"><Icon name="book" :size="14"/>{{ $t('学习记忆') }}<span v-if="book?.items.length">{{ book.items.length }}</span></button>
+          <label v-if="memoryCount"><input type="checkbox" v-model="useMemory" :disabled="locked">{{ $t('本次向 DeepSeek 附上 {0} 条记忆', memoryCount) }}</label>
+          <small v-else-if="model.scope === 'life'">{{ $t('此范围不使用学习记忆') }}</small>
+          <small v-else>{{ $t('输入“记住…”可在本机保存') }}</small>
         </div>
         <div v-if="confirmClear" class="copilot-confirm" role="group" :aria-label="$t('确认清空对话')">
           <strong>{{ $t(desktop ? '清空这段对话？' : '清空所有设备上的这段对话？') }}</strong>
@@ -203,9 +256,12 @@ export default {
           </div>
           <div v-else class="copilot-transcript">
             <article v-for="m in messages" :key="m.id" class="copilot-message" :class="'copilot-'+m.role">
-              <p v-if="m.role === 'user'" class="copilot-question">{{ m.content }}</p>
+              <template v-if="m.role === 'user'">
+                <p class="copilot-question">{{ m.content }}</p>
+                <button v-if="desktop" type="button" class="copilot-quiet" @click="editMemory(m.content)">{{ $t('记住这条') }}</button>
+              </template>
               <template v-else>
-                <div class="copilot-byline"><span><Icon name="sparkles" :size="13"/></span>PolyFlow</div>
+                <div class="copilot-byline"><span><Icon name="sparkles" :size="13"/></span>PolyFlow <small v-if="m.memoryUsed">{{ $t('已参考学习记忆') }}</small></div>
                 <div class="copilot-answer"><p v-for="(line,n) in answerLines(m.content)" :key="n" :class="{heading:line.heading,spacer:!line.parts.length,bullet:line.bullet}">
                   <span v-if="line.bullet" class="copilot-bullet">{{ ['-','*','•'].includes(line.bullet) ? '•' : line.bullet }}</span><span>
                     <component v-for="(part,p) in line.parts" :key="p" :is="part.bold ? 'strong' : 'span'">{{ part.text }}</component></span>
@@ -260,14 +316,15 @@ export default {
             <div class="copilot-prompts"><button v-for="s in suggestions" :key="s.icon" type="button" :disabled="locked || !aiReady"
               @click="$event.currentTarget.closest('details').open=false;ask(s.text)"><Icon :name="s.icon" :size="14"/>{{ s.text }}</button></div></details>
           <small v-if="phone">{{ $t('提问会将问题、近期对话和相关标题、时间与状态发送给 DeepSeek，按你的账号计费。') }}</small>
-          <form class="copilot-composer" @submit.prevent="aiReady && ask()">
+          <form class="copilot-composer" @submit.prevent="submit">
             <textarea ref="input" rows="2" maxlength="3000" :readonly="!!model.pending" v-model="model.draft"
               :aria-label="$t('向工作台助手提问')" :placeholder="$t('问问课程、截止日期，或让我按时间段定制日程…')" @keydown="keySend"></textarea>
             <div><small v-if="!phone">{{ shortcut }} + Enter</small>
               <button v-if="model.busy === 'ask'" class="copilot-stop" type="button" @click="stop"><i></i>{{ $t(phone ? '忽略本次回答' : '停止生成') }}</button>
-              <button v-else class="copilot-send" type="submit" :disabled="locked || !aiReady || !model.draft.trim()"><Icon name="arrow" :size="15"/>{{ $t('发送') }}</button></div>
+              <button v-else class="copilot-send" type="submit" :disabled="locked || (!aiReady && !(desktop && command)) || !model.draft.trim()"><Icon name="arrow" :size="15"/>{{ $t(desktop && command ? '确认记忆' : '发送') }}</button></div>
           </form>
         </footer>
+        </template>
       </aside>
     </Transition>`
 };

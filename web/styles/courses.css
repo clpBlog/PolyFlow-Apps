@@ -398,3 +398,10 @@ button.cw-check::after { content: ""; position: absolute; inset: -7px; }
 }
 .mat-study-chat .btn { justify-self: start; }
 .mat-study-chat .mat-ai-card { white-space: pre-wrap; }
+
+.related-reading {
+  display: flex; gap: 7px; align-items: center; max-width: 100%; padding: 7px 0;
+  font-size: 13px; line-height: 1.45; text-align: left; color: var(--red); overflow-wrap: anywhere;
+}
+.related-reading .icon { flex: none; }
+.related-reading:hover { text-decoration: underline; }

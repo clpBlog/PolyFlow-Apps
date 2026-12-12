@@ -1,6 +1,6 @@
 # PolyFlow 学生版使用教程
 
-[返回项目首页](../README.md) · [学生版和私服版怎么选](../README.md#学生版和私服版怎么选) · [下载 1.4.0 测试版](https://github.com/clpBlog/PolyFlow-Apps/releases/tag/v1.4.0)
+[返回项目首页](../README.md) · [学生版和私服版怎么选](../README.md#学生版和私服版怎么选) · [下载 1.5.0 测试版](https://github.com/clpBlog/PolyFlow-Apps/releases/tag/v1.5.0)
 
 **第一次用，先在一台设备上安装、登录，再打开一份课件。** 看课程、记笔记和安排日程都不需要 AI，也不需要配对另一台设备。学生版在自己的设备上运行，无需写代码、部署服务器或安装 MySQL。
 
@@ -21,13 +21,26 @@ PolyFlow 是学生使用的非官方开源应用，目前支持香港理工大�
 
 | 设备 | 下载 | 下载后怎么做 |
 | --- | --- | --- |
-| Windows 64 位（x64） | [Setup.exe](https://github.com/clpBlog/PolyFlow-Apps/releases/download/v1.4.0/PolyFlow-1.4.0-Windows-x64-Setup.exe) | 双击安装程序，按提示安装，再打开「PolyFlow Desktop」。 |
-| Mac，M 系列芯片 | [Apple Silicon.dmg](https://github.com/clpBlog/PolyFlow-Apps/releases/download/v1.4.0/PolyFlow-1.4.0-macOS-Apple-Silicon.dmg) | 打开镜像，把 PolyFlow 拖到「应用程序」，再从那里打开。 |
-| Mac，Intel 处理器 | [Intel.dmg](https://github.com/clpBlog/PolyFlow-Apps/releases/download/v1.4.0/PolyFlow-1.4.0-macOS-Intel.dmg) | 同上。分不清机型时，点屏幕左上角的苹果菜单 →「关于本机」。 |
-| Android 手机 | [测试版 APK](https://github.com/clpBlog/PolyFlow-Apps/releases/download/v1.4.0/PolyFlow-1.4.0-Android-test.apk) | 在手机打开文件，按系统提示安装。 |
-| iPhone，iOS 17 起 | [Xcode 工程包](https://github.com/clpBlog/PolyFlow-Apps/releases/download/v1.4.0/PolyFlow-1.4.0-iPhone-Xcode.zip) | **不能在手机上直接安装。** 需要 Mac、Xcode 和自己的 Apple 账号，详见 [iPhone 安装步骤](../mobile/ios/INSTALL.zh-CN.txt)。没有 Mac 可以先用 Windows 版。 |
+| Windows 64 位（x64） | [Setup.exe](https://github.com/clpBlog/PolyFlow-Apps/releases/download/v1.5.0/PolyFlow-1.5.0-Windows-x64-Setup.exe) | 双击安装程序，按提示安装，再打开「PolyFlow Desktop」。 |
+| Mac，M 系列芯片 | [Apple Silicon.dmg](https://github.com/clpBlog/PolyFlow-Apps/releases/download/v1.5.0/PolyFlow-1.5.0-macOS-Apple-Silicon.dmg) | 打开镜像，把 PolyFlow 拖到「应用程序」，再从那里打开。 |
+| Mac，Intel 处理器 | [Intel.dmg](https://github.com/clpBlog/PolyFlow-Apps/releases/download/v1.5.0/PolyFlow-1.5.0-macOS-Intel.dmg) | 同上。分不清机型时，点屏幕左上角的苹果菜单 →「关于本机」。 |
+| Android 手机 | [测试版 APK](https://github.com/clpBlog/PolyFlow-Apps/releases/download/v1.5.0/PolyFlow-1.5.0-Android-test.apk) | 在手机打开文件，按系统提示安装。 |
+| iPhone，iOS 17 起 | [Xcode 工程包](https://github.com/clpBlog/PolyFlow-Apps/releases/download/v1.5.0/PolyFlow-1.5.0-iPhone-Xcode.zip) | **不能在手机上直接安装。** 需要 Mac、Xcode 和自己的 Apple 账号，详见 [iPhone 安装步骤](../mobile/ios/INSTALL.zh-CN.txt)。没有 Mac 可以先用 Windows 版。 |
 
-**这些是测试包。** Windows 未签名，Mac 未经 Apple 公证，Android 使用测试证书，iPhone 尚未在真机验证。系统拦截时请先停下，核对[发布页](https://github.com/clpBlog/PolyFlow-Apps/releases/tag/v1.4.0)和下载来源，勿关闭系统安全保护。
+**这些是测试包。** Windows 未签名，Mac 未经 Apple 公证，Android 使用测试证书，iPhone 尚未在真机验证。系统拦截时请先停下，核对[发布页](https://github.com/clpBlog/PolyFlow-Apps/releases/tag/v1.5.0)和下载来源，勿关闭系统安全保护。
+
+**Android 请保留旧版。** 1.5.0 使用新的测试签名和独立应用 ID，安装后名为 **PolyFlow Preview**，可与 1.4.0 并存。旧版数据不会自动迁移。请先备份重要记录，确认新应用里的数据完整前不要卸载旧版或清除其数据。
+
+## 离线逛校园
+
+在首页校园卡片点「红磡漫游」→「进入校园」，选择「漫步」后点「点击开始」。也可以体验飞行和无人机视角。点「返回工作台」结束游戏，回到原来的页面。游戏资源已包含在安装包内，运行需要 WebGL 2 支持。
+
+## 给助手添加学习记忆
+
+1. 打开工作台助手，输入「记住我喜欢先做练习再看讲义」，确认内容后保存。也可以点「记住这条」或打开「学习记忆」手动添加。
+2. 选择适用课程或设为通用记忆。每台设备最多保存 40 条，每条最多 400 字。记忆不会从课件笔记或错题中自动提取，也不会随配对同步。
+3. 想让 DeepSeek 参考某条记忆时，先为该条开启授权，再在本次提问时勾选附上记忆。课程记忆只在问题明确提到课程名称或唯一课号时匹配。生活范围不使用学习记忆。
+4. 在「学习记忆」中可修改或删除记录。删除不会清除已有对话。
 
 ## 登录学校账号
 

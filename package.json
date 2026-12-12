@@ -1,7 +1,7 @@
 {
   "name": "polyflow-student-apps",
-  "version": "1.4.0",
-  "desktopVersion": "1.4.0",
+  "version": "1.5.0",
+  "desktopVersion": "1.5.0",
   "type": "module",
   "private": true,
   "description": "PolyFlow student apps for macOS, Windows, Android and iOS.",

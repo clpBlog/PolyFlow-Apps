@@ -55,7 +55,9 @@ public class MainActivity extends Activity {
         workspace.setWebChromeClient(new android.webkit.WebChromeClient());
         workspace.setWebViewClient(new WebViewClient() {
             @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
-                return true;
+                // The game stays in its bundled child frame. No remote or top-level navigation.
+                return request.isForMainFrame() || !"GET".equals(request.getMethod()) ||
+                    !"https://polyflow.invalid/campus-game/index.html".equals(request.getUrl().toString());
             }
             @Override public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
                 Uri address = request.getUrl();
@@ -73,6 +75,8 @@ public class MainActivity extends Activity {
                     if (path.endsWith(".svg")) type = "image/svg+xml";
                     if (path.endsWith(".webp")) type = "image/webp";
                     if (path.endsWith(".json")) type = "application/json";
+                    if (path.endsWith(".woff2")) type = "font/woff2";
+                    if (path.endsWith(".glb")) type = "model/gltf-binary";
                     if (type == null) type = "application/octet-stream";
                     return new WebResourceResponse(type, "UTF-8", 200, "OK",
                         Collections.singletonMap("Cache-Control", "no-store"), source);
@@ -254,8 +258,12 @@ public class MainActivity extends Activity {
 
     @Override public void onBackPressed() {
         if (school.close()) return;
-        if (workspace.canGoBack()) workspace.goBack();
-        else super.onBackPressed();
+        workspace.evaluateJavascript("(() => { const d = document.querySelector('dialog.campus-game[open]'); " +
+            "if (!d) return false; d.close(); return true; })()", handled -> {
+            if ("true".equals(handled) || isFinishing() || isDestroyed()) return;
+            if (workspace.canGoBack()) workspace.goBack();
+            else super.onBackPressed();
+        });
     }
 
     @Override protected void onDestroy() {

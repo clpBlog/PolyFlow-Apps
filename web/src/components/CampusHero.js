@@ -21,6 +21,7 @@ export default {
     const stage = ref(null), canvas = ref(null), expandButton = ref(null), closeButton = ref(null);
     const status = ref("loading");
     const expanded = ref(false);
+    const gameDialog = ref(null), playing = ref(false);
     const stopIndex = ref(0);
     const picked = ref(null);
     const hover = reactive({ id: null, x: 0, y: 0 });
@@ -187,7 +188,20 @@ export default {
     }
 
     function activate() {
-      scene?.setActive(status.value === "ready" && (visible || expanded.value) && document.visibilityState !== "hidden");
+      scene?.setActive(!playing.value && status.value === "ready" && (visible || expanded.value) && document.visibilityState !== "hidden");
+    }
+
+    function launchGame() {
+      if (gameDialog.value.open) return;
+      gameDialog.value.showModal();
+      playing.value = true;
+      activate();
+    }
+
+    function leaveGame() {
+      // Unmount the frame to release WebGL, audio, keyboard and motion handlers.
+      playing.value = false;
+      activate();
     }
 
     async function setExpanded(value) {
@@ -202,6 +216,7 @@ export default {
     }
 
     function onKey(event) {
+      if (playing.value) return;
       if (!expanded.value && !stage.value?.contains(document.activeElement)) return;
       if (event.key === "Escape" && expanded.value) setExpanded(false);
       else if (event.key === "ArrowRight" && !event.target.closest?.("input, textarea")) go(1);
@@ -270,6 +285,7 @@ export default {
     watch(pins, () => nextTick(() => scene?.render()));
 
     return {
+      gameDialog, playing, launchGame, leaveGame,
       stage, canvas, expandButton, closeButton, status, expanded, seasonNote, stopIndex, stops: STOPS, stop, card, pins, hover, hoverLabel,
       seasons: SEASONS, campusSeason, campusWeatherNow, weatherOption, toggleCampusWeather, timeLabel, english, setPin, go, goStop, showNextClass, setExpanded,
       setCampusSeason, cycleCampusTimeMode
@@ -311,7 +327,12 @@ export default {
           <div v-if="status === 'ready'" class="campus-card">
             <button type="button" class="campus-nav" :aria-label="$t('上一处')" :title="$t('上一处')" @click="go(-1)"><Icon name="left" :size="16"/></button>
             <div class="campus-card-body" aria-live="polite">
-              <small><span>{{ stopIndex + 1 }} / {{ stops.length }}</span><em v-if="card.tag">{{ card.tag }}</em></small>
+              <small>
+                <span>{{ stopIndex + 1 }} / {{ stops.length }}</span><em v-if="card.tag">{{ card.tag }}</em>
+                <button type="button" class="campus-launch" aria-haspopup="dialog" @click.stop="launchGame">
+                  {{ english ? 'Hung Hom Tour' : '红磡漫游' }} <span aria-hidden="true">▶</span>
+                </button>
+              </small>
               <strong>{{ card.title }}</strong>
               <span v-if="card.note" class="campus-note">{{ card.note }}</span>
               <span v-if="card.next" class="campus-here"><Icon name="pin" :size="12"/>{{ card.next }}</span>
@@ -320,6 +341,18 @@ export default {
           </div>
           <a v-if="status === 'ready'" class="campus-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">{{ $t('地图数据') }} © OpenStreetMap</a>
         </div>
+      </Teleport>
+      <Teleport to="body">
+        <dialog ref="gameDialog" class="campus-game" :aria-label="english ? 'Hung Hom Tour' : '红磡漫游'" @close="leaveGame">
+          <header>
+            <button type="button" autofocus @click="gameDialog.close()">
+              <Icon name="left" :size="16"/>{{ english ? 'Back to workspace' : '返回工作台' }}
+            </button>
+            <span>{{ english ? 'Hung Hom Tour' : '红磡漫游' }}</span>
+          </header>
+          <iframe v-if="playing" src="./campus-game/index.html" :title="english ? 'Hung Hom Tour' : '红磡漫游'"
+            sandbox="allow-scripts allow-same-origin allow-downloads" referrerpolicy="no-referrer"></iframe>
+        </dialog>
       </Teleport>
     </div>
   `

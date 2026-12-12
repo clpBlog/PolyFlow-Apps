@@ -26,7 +26,12 @@ TARGETS = {
     "darwin-x64": ("macOS-Intel", "46449a1acf41cb4e42a6439007051af20217df58c71db7edd502f2f749ddffa4"),
     "win32-x64": ("Windows-x64", "db3d574a51ccedc5b113002b364a9f5d89def2764dc42f9c3bbcf4fb49759ce9"),
 }
+# Keep both native packages on the same list. Do not recursively copy a preview directory.
+CAMPUS = json.loads((ROOT / "desktop/campus-files.json").read_bytes())
+if not all(re.fullmatch(r"[A-Za-z0-9_-][A-Za-z0-9_./-]*", name) and ".." not in name for name in CAMPUS):
+    raise ValueError("Invalid campus file name")
 REQUIRED = (
+    "desktop/campus-files.json", *("web/campus-game/" + name for name in CAMPUS),
     "LICENSE", "server.mjs", "desktop/main.mjs", "web/index.html",
     "web/manifest.webmanifest", "web/sw.js", "web/assets/app-icon.svg",
     "web/assets/icon-192.png", "web/assets/icon-512.png", "web/assets/campus-hero.webp",

@@ -1,0 +1,161 @@
+{
+  "release": "r/3000acefa2671bc17173",
+  "files": [
+    {
+      "path": "src/campus/campusScene.js",
+      "bytes": 199765
+    },
+    {
+      "path": "assets/sky-clouds.webp",
+      "bytes": 54968
+    },
+    {
+      "path": "assets/polyu-campus.json",
+      "bytes": 102791
+    },
+    {
+      "path": "src/campus/campusGates.js",
+      "bytes": 60822
+    },
+    {
+      "path": "src/campus/campusSquare.js",
+      "bytes": 44825
+    },
+    {
+      "path": "src/campus/campusLandmarks.js",
+      "bytes": 40606
+    },
+    {
+      "path": "game.css",
+      "bytes": 47632
+    },
+    {
+      "path": "src/campus/campusPetHand.js",
+      "bytes": 34103
+    },
+    {
+      "path": "src/campus/campusDroneControls.js",
+      "bytes": 30159
+    },
+    {
+      "path": "game.js",
+      "bytes": 25856
+    },
+    {
+      "path": "src/campus/campusGeometry.js",
+      "bytes": 26150
+    },
+    {
+      "path": "src/campus/campusCourtyard.js",
+      "bytes": 22347
+    },
+    {
+      "path": "src/campus/campusInnovationGarden.js",
+      "bytes": 19525
+    },
+    {
+      "path": "src/campus/campusArcades.js",
+      "bytes": 19381
+    },
+    {
+      "path": "src/campus/campusTower.js",
+      "bytes": 19230
+    },
+    {
+      "path": "src/campus/campusDroneCamera.js",
+      "bytes": 18775
+    },
+    {
+      "path": "src/campus/campusStreet.js",
+      "bytes": 15680
+    },
+    {
+      "path": "src/campus/campusUGarden.js",
+      "bytes": 15197
+    },
+    {
+      "path": "src/campus/campusSquareTrees.js",
+      "bytes": 14235
+    },
+    {
+      "path": "src/campus/campusShawAmenities.js",
+      "bytes": 14369
+    },
+    {
+      "path": "src/campus/campusStationDetails.js",
+      "bytes": 11152
+    },
+    {
+      "path": "src/campus/campusModel.js",
+      "bytes": 9123
+    },
+    {
+      "path": "src/campus/campusDaylight.js",
+      "bytes": 10384
+    },
+    {
+      "path": "src/campus/campusCoreLobbies.js",
+      "bytes": 10699
+    },
+    {
+      "path": "src/campus/campusDroneMedia.js",
+      "bytes": 12251
+    },
+    {
+      "path": "src/campus/campusHotel.js",
+      "bytes": 9781
+    },
+    {
+      "path": "src/campus/campusFoliage.js",
+      "bytes": 9214
+    },
+    {
+      "path": "src/campus/campusShawHalls.js",
+      "bytes": 9532
+    },
+    {
+      "path": "src/campus/campusWalk.js",
+      "bytes": 9005
+    },
+    {
+      "path": "src/campus/campusDrone.js",
+      "bytes": 8347
+    },
+    {
+      "path": "src/campus/campusDroneAudio.js",
+      "bytes": 8778
+    },
+    {
+      "path": "src/utils.js",
+      "bytes": 703
+    },
+    {
+      "path": "src/campus/campusPetTail.js",
+      "bytes": 6557
+    },
+    {
+      "path": "loader.js",
+      "bytes": 4192
+    },
+    {
+      "path": "src/campus/campusPetFocus.js",
+      "bytes": 4698
+    },
+    {
+      "path": "src/campus/campusLandscape.js",
+      "bytes": 4143
+    },
+    {
+      "path": "styles/campus-sky.css",
+      "bytes": 1513
+    },
+    {
+      "path": "src/campus/campusViewport.js",
+      "bytes": 922
+    },
+    {
+      "path": "welcome-sound.js",
+      "bytes": 586
+    }
+  ]
+}

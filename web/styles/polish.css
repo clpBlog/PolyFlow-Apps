@@ -526,3 +526,27 @@ html.campus-open { overflow: hidden; }
   *, *::before, *::after { animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-delay: 0s !important; }
   body::before { animation: none; }
 }
+
+/* Keep the dashboard mounted while the local campus game is open. */
+.campus-card-body small > span { flex: none; }
+.campus-launch {
+  flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  margin-left: auto; padding: 4px 10px; min-height: 29px; border-radius: 99px;
+  background: #941b37; color: white; font-size: 11.5px; font-weight: 650; white-space: nowrap;
+}
+.campus-launch:hover { background: #ae2544; }
+.campus-launch span { font-size: 9px; }
+html:has(.campus-game[open]) { overflow: hidden; }
+dialog.campus-game {
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0; background: #152233; color: white; overflow: hidden; overscroll-behavior: contain;
+}
+.campus-game[open] { display: flex; flex-direction: column; }
+.campus-game header {
+  display: flex; align-items: center; justify-content: space-between; flex: none;
+  padding: env(safe-area-inset-top) max(16px, env(safe-area-inset-right)) 0 max(6px, env(safe-area-inset-left));
+  color: #cbd7e9; font-size: 12px; font-weight: 550;
+}
+.campus-game header button { display: flex; align-items: center; gap: 4px; padding: 0 10px; min-height: 44px; color: #fff; font-size: 13px; }
+.campus-game iframe { display: block; flex: 1; width: 100%; min-height: 0; border: 0; }
+@media (pointer: coarse) { .campus-launch { min-height: 34px; padding-inline: 12px; } }

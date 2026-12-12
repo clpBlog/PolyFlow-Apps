@@ -2,6 +2,7 @@ import { computed, ref, onMounted, onBeforeUnmount, nextTick, watch } from "vue"
 import Icon from "./Icon.js";
 import MaterialReaderModal from "./MaterialReaderModal.js";
 import { CourseTag } from "./ui.js";
+import { linkStudyMaterials } from "../studyLinks.js";
 import { makeTranslator } from "../i18n.js";
 import { personalTasks, setTaskDone, taskBusy } from "../personalTasks.js";
 import {
@@ -50,7 +51,8 @@ const AssignmentDrawer = {
   setup(props) {
     const a = computed(() => state.assignments.find((x) => x.id === props.id));
     return {
-      a, state, calendarOnly, browserSubmissionUnknown,
+      a, state, calendarOnly, browserSubmissionUnknown, open,
+      related: computed(() => a.value ? linkStudyMaterials(a.value, state.materials, state.courses).slice(0, 3) : []),
       status: () => statusOf(a.value),
       submitted: () => isSubmitted(a.value),
       complete: () => isComplete(a.value),
@@ -88,6 +90,12 @@ const AssignmentDrawer = {
         </dl>
 
         <section v-if="a.description || a.summary"><h3>{{ $t('作业说明') }}</h3><p class="prose">{{ $t(a.description || a.summary) }}</p></section>
+        <section v-if="related.length">
+          <h3>{{ $t('关联课件') }}</h3>
+          <button v-for="link in related" :key="link.material.id" type="button" class="related-reading" @click="open('material',link.material.id)">
+            <Icon name="book" :size="14"/><span>{{ $t(link.reason === 'reference' ? '作业引用' : '建议阅读') }} · {{ $t(link.material.title) }}</span>
+          </button>
+        </section>
         <section v-if="a.requirements?.length">
           <h3>{{ $t('关键要求') }}</h3>
           <ul class="reqs"><li v-for="r in a.requirements" :key="r">{{ $t(r) }}</li></ul>

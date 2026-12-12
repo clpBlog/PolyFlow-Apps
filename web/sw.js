@@ -1,6 +1,7 @@
 // Cache the Vue shell on the first visit. Account responses stay on the network.
-const CACHE_NAME = "polyflow-vue-v1.0.17";
+const CACHE_NAME = "polyflow-vue-student-v1.5.0";
 const files = [
+  "src/studyLinks.js", "src/studyMemory.js", "src/components/StudyMemory.js",
   "index.html", "styles/app.css", "styles/dashboard.css", "styles/courses.css", "styles/account.css", "styles/mail-reader.css", "styles/grades.css", "styles/copilot.css", "styles/polish.css", "manifest.webmanifest", "assets/app-icon.svg", "assets/icon-512.png",
   "assets/icon-192.png", "assets/polyu-campus.json", "vendor/vue.esm-browser.prod.js", "vendor/three.module.min.js", "src/main.js", "src/App.js", "src/i18n.js", "src/messages.js", "src/mailReader.js",
   "src/store.js", "src/utils.js", "src/demo.js", "src/personalTasks.js", "src/personalSchedule.js", "src/gradebook.js", "src/schoolLogin.js", "src/focusTimer.js", "src/icsExport.js", "src/workspaceState.js", "src/workspaceCopilot.js", "src/courseFilters.js", "src/schedule.js", "src/motion.js", "src/campus/campusState.js", "src/campus/campusModel.js", "src/campus/campusScene.js", "src/campus/campusGeometry.js", "src/campus/campusLandmarks.js",

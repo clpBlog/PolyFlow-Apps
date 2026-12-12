@@ -163,7 +163,7 @@ export function createConversation({ request, route, language, context, addTask,
       model.failure = "";
     } catch (error) { report(error, "save"); }
   }
-  async function ask(text = model.draft) {
+  async function ask(text = model.draft, memory) {
     const question = text.trim();
     if (!question || question.length > 3000 || model.revision < 0 || model.busy || model.pending) return;
     const scope = model.scope;
@@ -176,11 +176,13 @@ export function createConversation({ request, route, language, context, addTask,
     try {
       const body = { question, scope, currentRoute: route(), language: language() };
       if (context) body.context = context(scope);
+      if (memory && scope !== "life") body.memory = { owner:memory.owner, revision:memory.revision };
       const result = await request(endpoint + "ask", { method: "POST", body, signal: abort.signal });
       if (abort.signal.aborted) throw abort.signal.reason;
       if (!result?.answer?.trim()) throw new Error("INVALID_COPILOT_ANSWER");
       model.pending.reply = {
         id: nextId(), role: "assistant", content: result.answer, scope,
+        ...(result.memoryUsed === true ? {memoryUsed:true} : {}),
         sources: result.sources || [], suggestedTasks: result.suggestedTasks || [],
         ...(result.suggestedSchedule?.length ? { suggestedSchedule: result.suggestedSchedule } : {})
       };

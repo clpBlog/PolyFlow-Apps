@@ -1,8 +1,12 @@
 import { createPhoneLink } from "./phone-link.mjs";
 import { createHash, randomBytes } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { EventEmitter } from "node:events";
 import { Readable } from "node:stream";
 import { createDesktopBackend } from "../server/desktop-context.mjs";
+
+const gamePaths = new Set(JSON.parse(readFileSync(new URL("./campus-files.json", import.meta.url), "utf8"))
+  .map(name => "/campus-game/" + name));
 
 export const site = "polyflow://workspace";
 const origin = "https://polyflow.invalid"; // Internal router identity. Never resolved or fetched.
@@ -38,7 +42,7 @@ export async function workspaceProtocol(options) {
     if (request.method !== "GET" && ["/api/desktop/canvas", "/api/desktop/canvas/saved",
         "/api/desktop/outlook-web", "/api/desktop/outlook", "/api/integrations/outlook"].includes(path)) phone.stop();
     if (path.startsWith("/api/") ? !routes.test(path)
-      : !/^\/(?:index\.html|manifest\.webmanifest|(?:assets|styles|vendor|src)\/[\w./-]+)?$/.test(path)) {
+      : !gamePaths.has(path) && !/^\/(?:index\.html|manifest\.webmanifest|(?:assets|styles|vendor|src)\/[\w./-]+)?$/.test(path)) {
       return new Response(null, { status: 404 });
     }
     const req = request.body ? Readable.fromWeb(request.body) : Readable.from([]);
@@ -61,12 +65,18 @@ export async function workspaceProtocol(options) {
     request.signal.addEventListener("abort", close, { once: true });
     try { await handle(req, res); }
     finally { request.signal.removeEventListener("abort", close); }
+    if (gamePaths.has(path)) {
+      if (path.endsWith(".woff2")) headers.set("content-type", "font/woff2");
+      if (path.endsWith(".glb")) headers.set("content-type", "model/gltf-binary");
+    }
     if (body && headers.get("content-type")?.includes("text/html")) {
       const map = /<script type="importmap">([\s\S]*?)<\/script>/.exec(body.toString())?.[1] || "";
       const hash = createHash("sha256").update(map.replace(/\r\n/g, "\n")).digest("base64");
+      // Only the packaged dashboard can open the bundled game. The game cannot embed pages.
+      const frame = path === "/" || path === "/index.html" ? site + "/campus-game/index.html" : "'none'";
       // The existing Vue runtime compiles local templates with new Function.
       headers.set("content-security-policy", "default-src 'self'; script-src 'self' 'unsafe-eval' 'sha256-" + hash +
-        "'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; worker-src 'self' blob:; font-src 'self' data: blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'");
+        "'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; worker-src 'self' blob:; font-src 'self' data: blob:; frame-src " + frame + "; object-src 'none'; base-uri 'none'; form-action 'none'");
     }
     return new Response(body, { status, headers });
   };

@@ -9,6 +9,7 @@ import { LiveClock } from "../components/LiveWidgets.js";
 import CampusHero from "../components/CampusHero.js";
 import { campusSeason, campusTimeMode, campusWeatherNow } from "../campus/campusState.js";
 import { startFocusForEntry } from "../focusTimer.js";
+import { linkStudyMaterials } from "../studyLinks.js";
 import { personalTasks } from "../personalTasks.js";
 import { scheduleByDay } from "../schedule.js";
 import { courseOptions, courseModulesLink, matchesCourse, shortCourseCode } from "../courseFilters.js";
@@ -111,6 +112,8 @@ export default {
       todayKey: () => dayKey(new Date()), dateText: () => fmt.full.format(new Date()), greeting, dateTime, courseColor, assignmentKind,
       savedCount, progress, week, nowTime, nowIndex, night, campusSeason, campusWeatherNow,
       dayIcon: computed(() => night.value ? "moon" : "sun"),
+      reading: computed(() => focus.value && state.preferences.deadlineAlerts
+        ? linkStudyMaterials(focus.value, state.materials, state.courses)[0]?.material : null),
       nearDeadline: computed(() => {
         const remaining = Date.parse(focus.value?.due) - Date.now();
         return remaining >= 0 && remaining <= 48 * 3600_000;
@@ -149,6 +152,9 @@ export default {
                 <h3>{{ $t(focus.title) }}</h3>
                 <p v-if="focus.summary">{{ $t(focus.summary) }}</p>
                 <div class="dash-due"><Icon name="calendar" :size="15"/>{{ $t('{0} 截止', dateTime(focus.due,focus.dueAllDay)) }}</div>
+                <button v-if="nearDeadline && reading" type="button" class="related-reading" @click="open('material',reading.id)">
+                  <Icon name="book" :size="14"/><span>{{ $t('建议阅读') }} · {{ $t(reading.title) }}</span>
+                </button>
                 <div class="dash-feature-actions"><button class="btn primary" type="button" @click="open('assignment',focus.id)">{{ $t('查看详情') }} <Icon name="arrow" :size="14"/></button><button class="btn" type="button" @click="toggleComplete(focus.id)"><Icon name="check" :size="15"/>{{ $t('标记完成') }}</button></div>
               </div>
               <section v-if="next.length" class="dash-upcoming">
