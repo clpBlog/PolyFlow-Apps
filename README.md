@@ -25,6 +25,12 @@
 
 [查看预发布说明](https://github.com/clpBlog/PolyFlow-Apps/releases/tag/v1.5.0) · [下载 SHA-256 校验清单](https://github.com/clpBlog/PolyFlow-Apps/releases/download/v1.5.0/SHA256SUMS.txt)
 
+Windows 1.4.0 和 1.5.0 的安装包均未签名。项目计划采用 SignPath Foundation 的开源签名服务，尚待批准。SHA-256 可用于比对文件是否与发布时一致，不能验证发布者身份。
+
+**[Code signing policy · 签名政策草案](docs/code-signing.md)** · [Windows 隐私政策 · Privacy policy](docs/privacy.md) · [Windows 构建与核验](docs/windows-build.md)
+
+The Windows previews are unsigned. We plan to use SignPath Foundation for future Windows releases, subject to approval. No installer currently distributed here has been signed by the foundation.
+
 安装后打开「连接与设置」，用自己的学校账号登录。想让手机和电脑同步，请看[第一次连接](#第一次连接)。AI 和电脑配对均为可选功能。系统拦截安装时，请勿关闭系统安全保护。
 
 **Android 请保留旧版。** 1.5.0 使用新的测试签名和独立应用 ID，安装后名为 **PolyFlow Preview**，可与 1.4.0 并存。旧版数据不会自动迁移。请先备份重要记录，确认新应用里的数据完整前不要卸载旧版或清除其数据。

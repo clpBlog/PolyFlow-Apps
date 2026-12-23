@@ -1,0 +1,125 @@
+name: Windows x64 unsigned build
+
+'on':
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  installer:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Prepare NSIS and run student app tests
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends nsis
+          node --test tests/test_*.mjs
+          python3 -m unittest discover -s tests -p 'test_*.py'
+
+      - name: Build Windows x64 archive and unsigned installer
+        run: |
+          set -euo pipefail
+          test -z "$(git status --porcelain --untracked-files=all)"
+          python3 desktop/build.py --target win32-x64 --cache "$RUNNER_TEMP/runtime" --output "$RUNNER_TEMP/build"
+          cd "$RUNNER_TEMP/build"
+          sha256sum --check --strict PolyFlow-*-Windows-x64.zip.sha256
+          python3 "$GITHUB_WORKSPACE/desktop/windows-installer.py" PolyFlow-*-Windows-x64.zip
+          sha256sum --check --strict PolyFlow-*-Windows-x64-Setup.exe.sha256
+
+      - name: Check packaged sources, architecture and NSIS integrity
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, struct, zlib
+          from pathlib import Path
+          from zipfile import ZipFile
+          from desktop import build
+
+          package = json.loads(Path('package.json').read_bytes())
+          version = package.get('desktopVersion', package['version'])
+          folder = Path(os.environ['RUNNER_TEMP']) / 'build'
+          name = f'PolyFlow-{version}-Windows-x64'
+          with ZipFile(folder / (name + '.zip')) as archive:
+              if archive.testzip() is not None:
+                  raise ValueError('Damaged ZIP entry')
+              with archive.open('PolyFlow/PolyFlow.exe') as file:
+                  header = file.read(8192)
+              pe = struct.unpack_from('<I', header, 60)[0]
+              if struct.unpack_from('<4sH', header, pe) != (b'PE\0\0', 0x8664):
+                  raise ValueError('Expected an x64 executable')
+              for path in build.sources(build.ROOT):
+                  entry = 'PolyFlow/resources/app/' + path.relative_to(build.ROOT).as_posix()
+                  if archive.read(entry) != path.read_bytes():
+                      raise ValueError(f'Source mismatch: {entry}')
+          installer = (folder / (name + '-Setup.exe')).read_bytes()
+          offset = installer.find(b'\xef\xbe\xad\xdeNullsoftInst') - 4
+          if offset <= 0 or offset + struct.unpack_from('<I', installer, offset + 24)[0] != len(installer):
+              raise ValueError('Invalid NSIS header or length')
+          if zlib.crc32(memoryview(installer)[512:-4]) != struct.unpack_from('<I', installer, len(installer)-4)[0]:
+              raise ValueError('NSIS CRC mismatch')
+          PY
+          out="$RUNNER_TEMP/verified"
+          mkdir "$out"
+          cd "$RUNNER_TEMP/build"
+          cp PolyFlow-*-Windows-x64-Setup.exe "$out/"
+          cp PolyFlow-*-Windows-x64-Setup.exe.sha256 "$out/SHA256SUMS.txt"
+          {
+            echo "Unsigned NSIS installer. No signing request submitted."
+            echo "Source: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/commit/$GITHUB_SHA"
+            echo "Ref: $GITHUB_REF"
+            echo "Workflow: $GITHUB_WORKFLOW_REF ($GITHUB_WORKFLOW_SHA)"
+            echo "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT"
+            echo "Tools: $(node --version), $(python3 --version), NSIS $(makensis -VERSION)"
+            echo "Checks passed: JS, Python, ZIP CRC, source files, x64 PE, NSIS length and CRC, SHA-256"
+            cat PolyFlow-*-Windows-x64.zip.sha256 PolyFlow-*-Windows-x64-Setup.exe.sha256
+            sha256sum ../runtime/electron-*-win32-x64.zip ../runtime/pdfjs-dist-*.tgz
+          } | tee "$out/BUILD.txt"
+          cd "$out"
+          sha256sum --check --strict SHA256SUMS.txt
+
+      - name: Archive verified unsigned build
+        id: package
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: PolyFlow-Windows-x64-unsigned-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/verified/PolyFlow-*-Windows-x64-Setup.exe
+            ${{ runner.temp }}/verified/SHA256SUMS.txt
+            ${{ runner.temp }}/verified/BUILD.txt
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+
+      - name: Record artifact ID and archive digest
+        env:
+          ARTIFACT_ID: ${{ steps.package.outputs.artifact-id }}
+          ARCHIVE_DIGEST: ${{ steps.package.outputs.artifact-digest }}
+        run: |
+          set -euo pipefail
+          {
+            echo "### Unsigned Windows x64 installer"
+            echo "Artifact $ARTIFACT_ID · archive SHA-256 \`$ARCHIVE_DIGEST\`"
+            echo '~~~'
+            cat "$RUNNER_TEMP/verified/BUILD.txt"
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
