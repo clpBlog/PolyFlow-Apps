@@ -1,6 +1,6 @@
 # PolyFlow 学生版隐私政策 · Privacy policy
 
-Windows 桌面版 1.5.0 · [English](#english)
+Windows 桌面版 1.5.0（GitHub）及 1.5.1（Microsoft Store） · [English](#english)
 
 [clpBlog](https://github.com/clpBlog) 维护的 PolyFlow 是独立学生项目，与香港理工大学没有官方隶属关系。本政策适用于 Windows 学生版及其手机配对功能。私服版、公开试玩网站由各自的运营者管理。
 
@@ -11,7 +11,15 @@ Windows 桌面版 1.5.0 · [English](#english)
 - **课程与成绩**。登录学校 Canvas 后，应用可读取账号资料、课程、作业、提交状态、成绩、日历和课件，以显示截止日期、提供阅读和算分功能。也可单独连接 Canvas 日历订阅。订阅地址加密保存在本机。
 - **邮箱**。连接 Outlook 后，应用可读取重要邮件、发件人、预览和时间。使用「邮件轻读」可保存邮件列表、打开的正文或手动粘贴的邮件，以便查阅和整理。
 - **联网**。应用通过 HTTPS 连接学校、Canvas 和 Microsoft 的登录及内容服务。连接后可能定期自动刷新。相关服务可收到网络地址和会话信息。桌面端学校和 Outlook 登录窗口使用临时会话，退出应用后已同步的内容仍可留在本机。
-- **登录选项**。可直接使用学校登录页，或让 PolyFlow 在本机代填 NetID 和密码。首次默认不保存密码。选择「系统加密保存」时使用操作系统的加密功能。**选择「本机明文保存」时，能读取文件或备份的人或程序也能读取密码。** 自动登录默认关闭，开启后应用可在启动或登录过期时向学校登录页提交保存的凭据。
+- **登录选项**。可直接使用学校登录页，或让 PolyFlow 在本机代填 NetID 和密码。首次默认不保存密码。选择「系统加密保存」时使用操作系统的加密功能。**仅 GitHub 1.5.0 提供「本机明文保存」。选择该选项时，能读取文件或备份的人或程序也能读取密码。** 自动登录默认关闭，开启后应用可在启动或登录过期时向学校登录页提交保存的凭据。
+
+### Microsoft Store 版 1.5.1
+
+商店版默认不保存学校密码。若选择保存，应用只允许使用 Windows 系统加密。应用使用独立的本机工作区，加密保存学习记录、邮件副本、缓存的课件和个人偏好。加密依赖本机 Windows 用户账户，无法防止已取得该账户权限的软件访问解锁后的内容。使用者主动导出的文件和手机上的副本不受此加密保护。商店版不会自动导入或清理旧版数据。请在原设备上单独管理旧版数据。
+
+系统加密保存学校账号密码后，可在「连接与设置」单独开启 Canvas 自动登录。学校要求二次验证时仍需手动完成。Outlook 使用临时会话，退出应用后需重新登录才能读取新邮件。
+
+**AI 使用规则与本机筛查**。商店版 AI 仅用于学习和校园事务。禁止生成色情、暴力、涉毒、冒犯性或歧视性内容。PolyFlow 在本机自动筛查请求和生成结果。筛查无需额外服务或费用，不改变下文所述的 DeepSeek 数据传输和计费方式。筛查可能误判或遗漏，可通过应用中的「举报不当 AI 内容」反馈。反馈公开可见，请勿附上个人信息或密钥。
 
 ## 可选的 AI 与手机同步
 
@@ -27,11 +35,11 @@ Windows 桌面版 1.5.0 · [English](#english)
 
 在相应页面查看和管理你的内容。在「连接与设置」中可断开服务、关闭自动登录、忘记账号密码、停止配对或移除 AI 密钥。清空邮件轻读、删除学习记忆和清空助手对话是独立操作。若需撤销所有设备使用的密钥，请在 [DeepSeek 平台](https://platform.deepseek.com/api_keys) 撤销。
 
-工作台记录、设置、游戏进度、缓存及导出的文件可留存至被更新、清理或删除。部分内容以普通文件保存，请保护好电脑账号和备份。断开连接或卸载程序可能留下记录，特别是从 GitHub 下载的安装程序会保留用户数据。交出设备前，先[备份所需内容](start-here.md)，移除已保存的凭据，退出程序后清理此设备的 PolyFlow 应用数据及无需保留的导出文件。其他设备和服务商的副本须分别处理。
+工作台记录、设置、游戏进度、缓存及导出的文件可留存至被更新、清理或删除。GitHub 1.5.0 的部分内容以普通文件保存，请保护好电脑账号和备份。断开连接或卸载程序可能留下记录，特别是从 GitHub 下载的安装程序会保留用户数据。交出设备前，先[备份所需内容](start-here.md)，移除已保存的凭据，退出程序后清理此设备的 PolyFlow 应用数据及无需保留的导出文件。其他设备和服务商的副本须分别处理。
 
 ## English
 
-This policy covers PolyFlow Student Edition for Windows 1.5.0 and its phone pairing feature. [clpBlog](https://github.com/clpBlog) maintains this independent student project. It is unaffiliated with The Hong Kong Polytechnic University. The self-hosted edition and the public campus demo are separate services.
+This policy covers PolyFlow Student for Windows 1.5.0 (GitHub), 1.5.1 (Microsoft Store) and optional phone pairing. [clpBlog](https://github.com/clpBlog) maintains this independent student project. It is unaffiliated with The Hong Kong Polytechnic University. The self-hosted edition and the public campus demo are separate services.
 
 ### Workspace and accounts
 
@@ -40,7 +48,15 @@ Choose **Skip for now** to use local tasks, the calendar and the offline campus 
 - **Courses and grades.** Connecting Canvas lets the app retrieve account details, courses, assignments, submission status, grades, calendar entries and materials to show deadlines, display documents and calculate grades. You can also connect a Canvas calendar feed separately. Its subscription URL is encrypted locally.
 - **Email.** Connecting Outlook lets the app read priority messages, senders, previews and timestamps. The mail reader can save message lists, an open message body or pasted text for later reading and organization.
 - **Network access.** The app connects over HTTPS to university, Canvas and Microsoft services for authentication and content. Connected services may refresh periodically and can receive your network address and session information. The desktop sign-in windows use temporary sessions. Synced content may remain after you quit.
-- **Sign-in options.** Use the university sign-in page directly or let PolyFlow fill in your NetID and password locally. The first sign-in defaults to saving neither. The encrypted option uses the operating system's encryption facilities. **With plain-text storage, anyone or any program able to read the file or a backup can read the password.** Automatic sign-in is off by default. Enabling it lets the app submit saved credentials to the university sign-in page on launch or when your session expires.
+- **Sign-in options.** Use the university sign-in page directly or let PolyFlow fill in your NetID and password locally. The first sign-in defaults to saving neither. The encrypted option uses the operating system's encryption facilities. **Only GitHub 1.5.0 offers plain-text storage. With that option, anyone or any program able to read the file or a backup can read the password.** Automatic sign-in is off by default. Enabling it lets the app submit saved credentials to the university sign-in page on launch or when your session expires.
+
+### Microsoft Store version 1.5.1
+
+The Store version does not save university passwords by default. If you choose to save them, it requires Windows encryption. A separate local workspace encrypts study records, mail copies, cached course files and personal preferences at rest. Protection depends on your Windows user account. Software with access to that account may access unlocked content. The same protection does not extend to exported files or copies on a phone. The Store app does not automatically import or clear previous installations' data. Manage those copies separately on the original device.
+
+After saving your university credentials with Windows encryption, you can separately enable automatic Canvas sign-in in Settings. You still need to complete any extra verification the university requires. Outlook uses a temporary session. After quitting the app, sign in again to read new mail.
+
+**AI usage rules and on-device screening.** Use AI in the Store version only for study and campus tasks. Do not generate pornographic, violent, drug-related, offensive or discriminatory content. PolyFlow automatically screens requests and responses on this device. Screening requires no additional service or fee. DeepSeek data transfers and billing still apply as described below. Screening may block appropriate content or miss inappropriate content. Use **Report inappropriate AI content** in the app to flag either issue. Reports are public, so omit personal information and API keys.
 
 ### Optional AI and phone sync
 
@@ -56,7 +72,7 @@ A separate phone request and explicit desktop approval allow a one-time encrypte
 
 View and manage records in their respective sections. In Settings, disconnect services, turn off automatic sign-in, forget credentials, stop pairing or remove the API key. Clearing the mail reader, deleting study memory and clearing assistant chat are separate operations. To revoke an API key across devices, use the [DeepSeek platform](https://platform.deepseek.com/api_keys).
 
-Workspace records, preferences, game progress, caches and exports can persist until updated, cleared or deleted. Some records are ordinary files. Protect your computer account and backups. Disconnecting or uninstalling may leave records behind. The GitHub installer retains user data on uninstall. Before handing over a device, [back up important records](start-here.md), remove saved credentials, quit the app and clear its local application data and unneeded exports. Manage copies on other devices and data held by service providers separately.
+Workspace records, preferences, game progress, caches and exports can persist until updated, cleared or deleted. Some records in GitHub 1.5.0 are ordinary files. Protect your computer account and backups. Disconnecting or uninstalling may leave records behind. The GitHub installer retains user data on uninstall. Before handing over a device, [back up important records](start-here.md), remove saved credentials, quit the app and clear its local application data and unneeded exports. Manage copies on other devices and data held by service providers separately.
 
 ## 服务商与联系 · Providers and contact
 
@@ -64,6 +80,6 @@ Workspace records, preferences, game progress, caches and exports can persist un
 
 [香港理工大学 / PolyU](https://www.polyu.edu.hk/en/privacy-policy-statement/) · [Canvas / Instructure](https://www.instructure.com/policies/product-privacy-policy) · [Microsoft](https://www.microsoft.com/en-us/privacy/privacystatement/) · [DeepSeek 开放平台 / Open Platform (Chinese)](https://cdn.deepseek.com/policies/zh-CN/deepseek-open-platform-privacy-policy.html)
 
-隐私问题可在 [GitHub Issues](https://github.com/clpBlog/PolyFlow-Apps/issues) 联系维护者。这里公开可见，请勿发布个人资料、密钥、登录信息、邮件、课件或未打码截图。
+隐私问题或不当 AI 输出可在 [GitHub Issues](https://github.com/clpBlog/PolyFlow-Apps/issues) 联系维护者。请简述所用版本、功能和问题类型。这里公开可见，请勿发布个人资料、密钥、登录信息、邮件、课件或未打码截图。
 
-For privacy questions, contact the maintainer through [GitHub Issues](https://github.com/clpBlog/PolyFlow-Apps/issues). Issues are public. Omit personal data, keys, credentials, email, course files and unredacted screenshots.
+For privacy questions or to report inappropriate AI content, contact the maintainer through [GitHub Issues](https://github.com/clpBlog/PolyFlow-Apps/issues). Include the version, feature and issue category. Reports are public. Omit personal data, keys, credentials, email, course files and unredacted screenshots.
